@@ -1,101 +1,166 @@
-// import React from 'react';
+import { useState } from "react";
+
+const steps = [
+  {
+    number: "01",
+    title: "Discover & Planning",
+    orbitLabel: "Planning",
+    summary:
+      "Defining project scope, user flows, technical architecture, and clear milestones before writing code.",
+    ringSize: "w-[38%] h-[38%]",
+    duration: "16s",
+    direction: "spinClockwise",
+    counterDirection: "spinCounterClockwise",
+    badgeClass:
+      "from-indigo-900 to-violet-800 border-indigo-400/40 shadow-[0_0_18px_rgba(124,116,255,0.45)]",
+    activeRingClass: "border-indigo-400/60",
+    accentText: "text-primary-purple",
+  },
+  {
+    number: "02",
+    title: "UI / UX Design",
+    orbitLabel: "UI / UX",
+    summary:
+      "Crafting responsive layouts, clean component hierarchies, and accessible interactions across all viewports.",
+    ringSize: "w-[58%] h-[58%]",
+    duration: "22s",
+    direction: "spinCounterClockwise",
+    counterDirection: "spinClockwise",
+    badgeClass:
+      "from-sky-900 to-cyan-800 border-sky-400/40 shadow-[0_0_18px_rgba(56,189,248,0.4)]",
+    activeRingClass: "border-sky-400/60",
+    accentText: "text-secondary-blue",
+  },
+  {
+    number: "03",
+    title: "Development",
+    orbitLabel: "Develop",
+    summary:
+      "Engineering scalable frontend and MERN backend features with clean, maintainable, type-safe code.",
+    ringSize: "w-[78%] h-[78%]",
+    duration: "28s",
+    direction: "spinClockwise",
+    counterDirection: "spinCounterClockwise",
+    badgeClass:
+      "from-emerald-900 to-teal-800 border-emerald-400/40 shadow-[0_0_18px_rgba(16,185,129,0.35)]",
+    activeRingClass: "border-emerald-400/60",
+    accentText: "text-emerald-400",
+  },
+  {
+    number: "04",
+    title: "Launch & Support",
+    orbitLabel: "Launch",
+    summary:
+      "Deploying to production, optimizing Core Web Vitals, and providing ongoing maintenance and upgrades.",
+    ringSize: "w-[98%] h-[98%]",
+    duration: "34s",
+    direction: "spinCounterClockwise",
+    counterDirection: "spinClockwise",
+    badgeClass:
+      "from-amber-600 to-orange-600 border-amber-300/45 shadow-[0_0_20px_rgba(245,158,11,0.4)]",
+    activeRingClass: "border-amber-400/60",
+    accentText: "text-amber-400",
+  },
+];
 
 const Process = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const currentStep = steps[activeIndex];
+
   return (
-    <section id="process" className="py-20 px-4 sm:px-6 lg:px-24 overflow-hidden">
-      <div className="text-center mb-16">
-        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-          Our Development Process
-        </h2>
-        <p className="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base">
-          We transform ideas into powerful digital products through a structured
-          process.
-        </p>
-      </div>
-
-      {/* Orbit System Viewport - Fully Responsive Sizes */}
-      <div className="relative w-72 h-72 sm:w-110 sm:h-110 md:w-132 md:h-132 lg:w-145 lg:h-145 mx-auto flex items-center justify-center my-12 sm:my-16 scale-90 sm:scale-100">
-        
-        {/* Core Center Orb */}
-        <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-linear-to-r from-primary-purple to-secondary-blue flex items-center justify-center text-white font-bold text-xs sm:text-sm shadow-[0_0_40px_rgba(99,102,241,0.6)] z-20">
-          Core
+    <section
+      id="process"
+      className="relative overflow-hidden border-t border-white/[0.06] bg-white/[0.015] py-20 sm:py-24 px-4 sm:px-6 lg:px-10"
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex rounded-full border border-secondary-blue/25 bg-secondary-blue/10 px-4 py-1.5 text-[11px] font-semibold tracking-[0.28em] text-sky-300 uppercase">
+            Workflow
+          </span>
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Our Development Process
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
+            We transform ideas into powerful digital products through a
+            structured process.
+          </p>
         </div>
 
-        {/* Orbit Line 1 (Clockwise) - Discover & Planning */}
-        <div
-          className="absolute w-36 h-36 sm:w-56 sm:h-56 md:w-64 md:h-64 border border-dashed border-white/10 rounded-full z-10"
-          style={{ animation: "spinClockwise 15s linear infinite" }}
-        >
-          {/* Inner div has reverse rotation animation to keep the text straight/readable */}
-          <div className="absolute -top-5 sm:-top-8 left-1/2 -translate-x-1/2 w-20 h-10 sm:w-28 sm:h-14 bg-gradient-to-r from-purple-900 to-indigo-800 text-white font-black text-[9px] sm:text-[11px] uppercase tracking-widest rounded-full flex items-center justify-center text-center px-1 shadow-[0_0_15px_rgba(147,51,234,0.4)] border border-purple-500/30"
-               style={{ animation: "spinCounterClockwise 15s linear infinite" }}>
-            Planning
+        {/* Responsive Orbit System Viewport */}
+        <div className="mx-auto my-12 flex aspect-square w-full max-w-[310px] items-center justify-center sm:my-16 sm:max-w-[460px] md:max-w-[540px] relative">
+          {/* Core Center Orb */}
+          <div className="relative z-20 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-primary-purple to-secondary-blue font-display text-[11px] font-bold tracking-wider text-white shadow-[0_0_45px_rgba(124,116,255,0.55)] sm:h-20 sm:w-20 sm:text-sm">
+            Core
           </div>
+
+          {steps.map((step, idx) => {
+            const isHighlighted = activeIndex === idx;
+            return (
+              <div
+                key={step.number}
+                className={`absolute ${step.ringSize} rounded-full border border-dashed transition-colors duration-300 ${
+                  isHighlighted ? step.activeRingClass : "border-white/12"
+                }`}
+                style={{
+                  animation: `${step.direction} ${step.duration} linear infinite`,
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`${step.number} ${step.title}`}
+                  className={`absolute -top-4 left-1/2 flex h-8 w-16 -translate-x-1/2 items-center justify-center rounded-full border bg-gradient-to-r px-2 text-center text-[9px] font-extrabold tracking-widest text-white uppercase transition-transform duration-300 sm:-top-5 sm:h-10 sm:w-24 sm:text-[11px] ${
+                    step.badgeClass
+                  } ${isHighlighted ? "scale-110 ring-2 ring-white/30" : ""}`}
+                  style={{
+                    animation: `${step.counterDirection} ${step.duration} linear infinite`,
+                  }}
+                >
+                  {step.orbitLabel}
+                </button>
+              </div>
+            );
+          })}
         </div>
 
-        {/* Orbit Line 2 (Counter-Clockwise) - UI / UX Design */}
-        <div
-          className="absolute w-[210px] h-[210px] sm:w-[310px] sm:h-[310px] md:w-[360px] md:h-[360px] border border-dashed border-white/10 rounded-full z-10"
-          style={{ animation: "spinCounterClockwise 20s linear infinite" }}
-        >
-          <div className="absolute -top-5 sm:-top-8 left-1/2 -translate-x-1/2 w-20 h-10 sm:w-28 sm:h-14 bg-gradient-to-r from-blue-900 to-cyan-800 text-white font-black text-[9px] sm:text-[11px] uppercase tracking-widest rounded-full flex items-center justify-center text-center px-1 shadow-[0_0_15px_rgba(59,130,246,0.4)] border border-blue-500/30"
-               style={{ animation: "spinClockwise 20s linear infinite" }}>
-            UI / UX
-          </div>
+        {/* Active Step Summary Pill */}
+        <div className="mx-auto mb-8 max-w-2xl rounded-2xl border border-white/10 bg-[#0c101c]/90 px-5 py-4 text-center backdrop-blur-md">
+          <p className="text-xs font-bold tracking-wider text-indigo-300 uppercase">
+            Stage {currentStep.number} — {currentStep.title}
+          </p>
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+            {currentStep.summary}
+          </p>
         </div>
 
-        {/* Orbit Line 3 (Clockwise) - Development */}
-        <div
-          className="absolute w-[280px] h-[280px] sm:w-[410px] sm:h-[410px] md:w-[480px] md:h-[480px] border border-dashed border-white/10 rounded-full z-10"
-          style={{ animation: "spinClockwise 25s linear infinite" }}
-        >
-          <div className="absolute -top-5 sm:-top-8 left-1/2 -translate-x-1/2 w-20 h-10 sm:w-28 sm:h-14 bg-gradient-to-r from-emerald-950 to-teal-800 text-white font-black text-[9px] sm:text-[11px] uppercase tracking-widest rounded-full flex items-center justify-center text-center px-1 shadow-[0_0_15px_rgba(16,185,129,0.4)] border border-emerald-500/30"
-               style={{ animation: "spinCounterClockwise 25s linear infinite" }}>
-            Develop
-          </div>
-        </div>
-
-        {/* Orbit Line 4 (Counter-Clockwise) - Launch & Support */}
-        <div
-          className="absolute w-[350px] h-[350px] sm:w-[510px] sm:h-[510px] md:w-[600px] md:h-[600px] border border-dashed border-white/10 rounded-full z-10"
-          style={{ animation: "spinCounterClockwise 30s linear infinite" }}
-        >
-          <div className="absolute -top-5 sm:-top-8 left-1/2 -translate-x-1/2 w-20 h-10 sm:w-28 sm:h-14 bg-gradient-to-r from-orange-600 via-amber-600 to-amber-500 text-white font-black text-[9px] sm:text-[11px] uppercase tracking-widest rounded-full flex items-center justify-center text-center px-1 shadow-[0_0_20px_rgba(249,115,22,0.4)] border border-orange-400/30"
-               style={{ animation: "spinClockwise 30s linear infinite" }}>
-            Launch
-          </div>
-        </div>
-      </div>
-
-      {/* CSS Keyframes for Both Base Orbit and Self-Correcting Text Rotation */}
-      <style>{`
-        @keyframes spinClockwise {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        @keyframes spinCounterClockwise {
-          from { transform: rotate(360deg); }
-          to { transform: rotate(0deg); }
-        }
-      `}</style>
-
-      {/* Responsive Labels below the layout with Top Spacing */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto mt-16 text-center text-sm sm:text-base">
-        <div className="bg-card-bg/50 p-4 rounded-xl border border-white/5">
-          <span className="text-primary-purple block font-bold mb-1">01</span>{" "}
-          Discover & Planning
-        </div>
-        <div className="bg-card-bg/50 p-4 rounded-xl border border-white/5">
-          <span className="text-secondary-blue block font-bold mb-1">02</span>{" "}
-          UI / UX Design
-        </div>
-        <div className="bg-card-bg/50 p-4 rounded-xl border border-white/5">
-          <span className="text-primary-purple block font-bold mb-1">03</span>{" "}
-          Development
-        </div>
-        <div className="bg-card-bg/50 p-4 rounded-xl border border-white/5">
-          <span className="text-secondary-blue block font-bold mb-1">04</span>{" "}
-          Launch & Support
+        {/* Interactive Step Cards */}
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, idx) => {
+            const isActive = activeIndex === idx;
+            return (
+              <button
+                key={step.number}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                onMouseEnter={() => setActiveIndex(idx)}
+                className={`glass-card flex flex-col rounded-2xl p-5 text-left transition-all duration-200 ${
+                  isActive
+                    ? "border-primary-purple/60 bg-primary-purple/[0.08] -translate-y-1"
+                    : "hover:-translate-y-0.5"
+                }`}
+              >
+                <span className={`font-display text-xs font-bold tracking-widest ${step.accentText}`}>
+                  {step.number}
+                </span>
+                <span className="mt-2 font-display text-base font-bold text-white">
+                  {step.title}
+                </span>
+                <span className="mt-2 text-xs leading-relaxed text-slate-400">
+                  {step.summary}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>
